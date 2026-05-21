@@ -43,12 +43,18 @@ if (EXISTS ${PX4_SOURCE_DIR}/.git)
 		string(REPLACE "gitdir: " "" git_dir_path ${git_dir_path})
 		get_filename_component(git_dir_path "${git_dir_path}" REALPATH BASE_DIR ${PX4_SOURCE_DIR})
 	endif()
-else()
-	message(FATAL_ERROR "is not a git repository")
-endif()
 
-if(NOT IS_DIRECTORY "${git_dir_path}")
-	message(FATAL_ERROR "${git_dir_path} is not a directory")
+	if(NOT IS_DIRECTORY "${git_dir_path}")
+		message(FATAL_ERROR "${git_dir_path} is not a directory")
+	endif()
+
+	set(git_version_deps
+		${git_dir_path}/HEAD
+		${git_dir_path}/index
+		)
+else()
+	message(STATUS "PX4 source tree has no local .git metadata; generating packaged version header")
+	set(git_version_deps)
 endif()
 
 set(px4_git_ver_header ${CMAKE_CURRENT_BINARY_DIR}/build_git_version.h)
@@ -56,8 +62,7 @@ add_custom_command(OUTPUT ${px4_git_ver_header}
 	COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/px_update_git_header.py ${px4_git_ver_header} --validate
 	DEPENDS
 		${CMAKE_CURRENT_SOURCE_DIR}/px_update_git_header.py
-		${git_dir_path}/HEAD
-		${git_dir_path}/index
+		${git_version_deps}
 	WORKING_DIRECTORY ${PX4_SOURCE_DIR}
 	COMMENT "Generating git version header"
 	)

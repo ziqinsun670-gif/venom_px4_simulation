@@ -35,6 +35,6 @@ fi
 echo
 echo "FAIL: required /fmu topics are missing."
 echo "Start the stack and keep it running:"
-echo "  cd ~/Desktop/PX4-Autopilot/mid360_px4_demo"
+echo "  cd $(printf '%q' "$SCRIPT_DIR")"
 echo "  ./start_fmu_stack.sh empty"
 exit 1

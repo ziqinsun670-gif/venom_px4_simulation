@@ -2,4 +2,4 @@
 set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/env.sh"
-python3 "$SCRIPT_DIR/lidar_demo.py" "$@"
+"${PYTHON_EXECUTABLE:-/usr/bin/python3}" "$SCRIPT_DIR/lidar_demo.py" "$@"

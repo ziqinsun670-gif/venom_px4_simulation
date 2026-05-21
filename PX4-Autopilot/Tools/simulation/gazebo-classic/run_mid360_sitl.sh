@@ -7,15 +7,17 @@ if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
 	echo "Defaults:"
 	echo "  target=px4_sitl_default"
 	echo "  world=empty"
-	echo "  ros2_ws=/home/hyq/Desktop/fast_lio2_ego_planner_gazebo_mid360_sim/ros2_ws"
+	echo "  ros2_ws=<venom_px4_simulation>/mid360_sim_ws/src/fast_lio2_ego_planner_gazebo_mid360_sim/ros2_ws"
 	exit 0
 fi
 
 TARGET=${1:-px4_sitl_default}
 WORLD=${2:-empty}
-ROS2_WS=${3:-${ROS2_WS:-/home/hyq/Desktop/fast_lio2_ego_planner_gazebo_mid360_sim/ros2_ws}}
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC_DIR="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
+SIM_ROOT="$(cd "${SRC_DIR}/.." && pwd)"
+DEFAULT_MID360_WS="${SIM_ROOT}/mid360_sim_ws/src/fast_lio2_ego_planner_gazebo_mid360_sim/ros2_ws"
+ROS2_WS=${3:-${ROS2_WS:-${MID360_SIM_WS_OVERRIDE:-${DEFAULT_MID360_WS}}}}
 BUILD_DIR="${SRC_DIR}/build/${TARGET}"
 ROS_SETUP=${ROS_SETUP:-/opt/ros/humble/setup.bash}
 ROS2_OVERLAY_SETUP="${ROS2_WS}/install/setup.bash"

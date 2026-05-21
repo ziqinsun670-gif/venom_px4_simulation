@@ -70,6 +70,12 @@ function(px4_add_git_submodule)
 		file(RELATIVE_PATH REL_PATH ${PX4_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${PATH})
 	endif()
 
+	if(EXISTS ${PX4_SOURCE_DIR}/.git)
+		set(GIT_SUBMODULE_DEPENDS ${PX4_SOURCE_DIR}/.gitmodules ${PATH}/.git)
+	else()
+		set(GIT_SUBMODULE_DEPENDS ${PX4_SOURCE_DIR}/.gitmodules ${PATH})
+	endif()
+
 	execute_process(
 		COMMAND Tools/check_submodules.sh ${REL_PATH}
 		WORKING_DIRECTORY ${PX4_SOURCE_DIR}
@@ -81,7 +87,7 @@ function(px4_add_git_submodule)
 	add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/git_init_${NAME}.stamp
 		COMMAND Tools/check_submodules.sh ${REL_PATH}
 		COMMAND ${CMAKE_COMMAND} -E touch ${CMAKE_CURRENT_BINARY_DIR}/git_init_${NAME}.stamp
-		DEPENDS ${PX4_SOURCE_DIR}/.gitmodules ${PATH}/.git
+		DEPENDS ${GIT_SUBMODULE_DEPENDS}
 		COMMENT "git submodule ${REL_PATH}"
 		WORKING_DIRECTORY ${PX4_SOURCE_DIR}
 		USES_TERMINAL

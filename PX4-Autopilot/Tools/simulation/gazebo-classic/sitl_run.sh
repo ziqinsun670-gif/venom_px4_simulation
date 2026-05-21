@@ -37,7 +37,10 @@ fi
 
 if [ "$model" == "iris_mid360" ]; then
 	ROS_SETUP=${ROS_SETUP:-/opt/ros/humble/setup.bash}
-	PX4_ROS_WS=${PX4_ROS_WS:-$HOME/Desktop/px4}
+	PYTHON_EXECUTABLE=${PYTHON_EXECUTABLE:-/usr/bin/python3}
+	SIM_ROOT="$(cd "${src_path}/.." && pwd)"
+	VENOM_WS="$(cd "${SIM_ROOT}/../../../.." && pwd)"
+	PX4_ROS_WS=${PX4_ROS_WS:-${VENOM_WS}}
 	PX4_ROS_OVERLAY_SETUP="${PX4_ROS_WS}/install/setup.bash"
 
 	if [ ! -f "${ROS_SETUP}" ]; then
@@ -69,9 +72,7 @@ if [ "$model" == "iris_mid360" ]; then
 	fi
 
 	MID360_SIM_CANDIDATES+=(
-		"$HOME/Desktop/fast_lio2_ego_planner_gazebo_mid360_sim/ros2_ws"
-		"$HOME/Desktop/px4_f/fast_lio2_ego_planner_gazebo_mid360_sim/ros2_ws"
-		"$HOME/Desktop/px4"
+		"${SIM_ROOT}/mid360_sim_ws/src/fast_lio2_ego_planner_gazebo_mid360_sim/ros2_ws"
 	)
 
 	for candidate_ws in "${MID360_SIM_CANDIDATES[@]}"; do
@@ -203,7 +204,7 @@ if [ -x "$(command -v gazebo)" ]; then
 	jinja_template="${modelpath}/${model}/${model_name}.sdf.jinja"
 	if [ -f "${jinja_template}" ]; then
 		model_sdf="/tmp/${model_name}.sdf"
-		python3 "${src_path}/Tools/simulation/gazebo-classic/sitl_gazebo-classic/scripts/jinja_gen.py" \
+		"${PYTHON_EXECUTABLE:-/usr/bin/python3}" "${src_path}/Tools/simulation/gazebo-classic/sitl_gazebo-classic/scripts/jinja_gen.py" \
 			"${jinja_template}" \
 			"${src_path}/Tools/simulation/gazebo-classic/sitl_gazebo-classic" \
 			--mavlink_tcp_port 4560 \

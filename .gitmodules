@@ -1,0 +1,3 @@
+[submodule "mid360_sim_ws/src/fast_lio2_ego_planner_gazebo_mid360_sim"]
+	path = mid360_sim_ws/src/fast_lio2_ego_planner_gazebo_mid360_sim
+	url = https://gitee.com/yuyuyue127/fast_lio2_ego_planner_gazebo_mid360_sim.git

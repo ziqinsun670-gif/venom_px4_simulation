@@ -33,4 +33,4 @@ echo "Run next:"
 echo "  ${SRC_DIR}/Tools/simulation/gazebo-classic/run_mid360_sitl.sh ${TARGET}"
 echo
 echo "ROS 2 Mid360 plugin workspace expected by default:"
-echo "  /home/hyq/Desktop/fast_lio2_ego_planner_gazebo_mid360_sim/ros2_ws"
+echo "  ${SRC_DIR}/../mid360_sim_ws/src/fast_lio2_ego_planner_gazebo_mid360_sim/ros2_ws"

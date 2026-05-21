@@ -1,5 +1,20 @@
 #!/usr/bin/env bash
 
+function has_own_git_metadata {
+	[[ -f ".git" || -d ".git" ]]
+}
+
+function check_packaged_submodule {
+	if [[ -d "$1" ]]; then
+		exit 0
+	fi
+
+	echo "Required bundled source directory is missing: $1"
+	echo "This PX4-Autopilot tree is packaged inside venom_px4_simulation and is not an independent git checkout."
+	echo "Please update or re-clone simulation/venom_px4_simulation with its bundled PX4-Autopilot contents."
+	exit 1
+}
+
 function check_git_submodule {
 
 # The .git exists in a submodule if init and update have been done.
@@ -66,6 +81,10 @@ if [ "$#" != "0" ]; then
 		exit 0
 	}
 
+	if ! has_own_git_metadata; then
+		check_packaged_submodule "$1"
+	fi
+
 	check_git_submodule $1
 
 else
@@ -75,6 +94,10 @@ else
 		echo "GIT_SUBMODULES_ARE_EVIL is defined - Skipping All submodule checking!"
 		exit 0
 	}
+
+	if ! has_own_git_metadata; then
+		exit 0
+	fi
 
 	submodules=$(git submodule status | awk '{ print $2 }')
 	for i in $submodules;

@@ -60,7 +60,7 @@ if [ "$WORLD" != "empty" ] && [ "$WORLD" != "none" ]; then
   TARGET="${TARGET}__${WORLD}"
 fi
 
-cd "$HOME/Desktop/PX4-Autopilot"
+cd "$SCRIPT_DIR/.."
 
 if [ "$GUI" = "1" ]; then
   unset HEADLESS

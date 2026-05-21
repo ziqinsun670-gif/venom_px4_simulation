@@ -34,6 +34,43 @@ header = """
 #pragma once
 """
 
+if not os.path.exists('.git'):
+    try:
+        git_version = subprocess.check_output('git rev-parse --verify HEAD'.split(),
+                                              stderr=subprocess.STDOUT).decode('utf-8').strip()
+    except Exception:
+        git_version = '0000000000000000000000000000000000000000'
+
+    git_version_short = git_version[0:16]
+    if not re.match(r'^[0-9a-fA-F]{16}$', git_version_short):
+        git_version_short = '0000000000000000'
+
+    git_tag = os.environ.get('PX4_PACKAGED_GIT_TAG', 'v1.13.0')
+    git_branch_name = os.environ.get('PX4_PACKAGED_GIT_BRANCH', 'venom_px4_simulation')
+    tag_or_branch = os.environ.get('PX4_PACKAGED_GIT_TAG_OR_BRANCH', 'master')
+    oem_tag = ''
+
+    header += f"""
+#define PX4_GIT_VERSION_STR "{git_version}"
+#define PX4_GIT_VERSION_BINARY 0x{git_version_short}
+#define PX4_GIT_TAG_STR "{git_tag}"
+#define PX4_GIT_BRANCH_NAME "{git_branch_name}"
+
+#define PX4_GIT_OEM_VERSION_STR  "{oem_tag}"
+
+#define PX4_GIT_TAG_OR_BRANCH_NAME "{tag_or_branch}" // special variable: git tag, release or master branch
+
+#define MAVLINK_LIB_GIT_VERSION_STR  "{git_version}"
+#define MAVLINK_LIB_GIT_VERSION_BINARY 0x{git_version_short}
+"""
+
+    if old_header != header:
+        if verbose:
+            print('Updating header {}'.format(filename))
+        with open(filename, 'w') as fp_header:
+            fp_header.write(header)
+    sys.exit(0)
+
 
 # PX4
 git_describe_cmd = 'git describe --exclude ext/* --always --tags --dirty'

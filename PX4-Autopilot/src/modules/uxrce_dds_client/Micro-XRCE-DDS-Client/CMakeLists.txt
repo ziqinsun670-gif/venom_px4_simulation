@@ -79,8 +79,8 @@ option(UCLIENT_TWEAK_XRCE_WRITE_LIMIT "This feature uses a tweak to allow XRCE W
 ###############################################################################
 # Dependencies
 ###############################################################################
-set(_microcdr_version 2.0.0)
-set(_microcdr_tag v2.0.0)
+set(_microcdr_version 2.0.1)
+set(_microcdr_tag v2.0.1)
 
 set(_deps "")
 list(APPEND _deps "microcdr\;${_microcdr_version}")

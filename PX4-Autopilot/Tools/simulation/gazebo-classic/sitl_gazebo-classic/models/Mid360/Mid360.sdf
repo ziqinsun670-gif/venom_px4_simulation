@@ -69,7 +69,7 @@
           <visualize>false</visualize>
           <samples>10000</samples>
           <downsample>2</downsample>
-          <csv_file_name>/home/hyq/Desktop/PX4-Autopilot/Tools/simulation/gazebo-classic/sitl_gazebo-classic/models/Mid360/livox_mid40/scan_mode/mid360.csv</csv_file_name>
+          <csv_file_name>model://Mid360/livox_mid40/scan_mode/mid360.csv</csv_file_name>
           <topic>/scan</topic>
         </plugin>
       </sensor>

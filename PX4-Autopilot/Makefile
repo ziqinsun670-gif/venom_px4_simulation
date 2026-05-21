@@ -36,7 +36,11 @@
 # We depend on our submodules, so we have to prevent attempts to
 # compile without it being present.
 ifeq ($(wildcard .git),)
-    $(error YOU HAVE TO USE GIT TO DOWNLOAD THIS REPOSITORY. ABORTING.)
+    ifeq ($(shell git rev-parse --is-inside-work-tree 2>/dev/null),true)
+        $(warning PX4-Autopilot does not contain its own .git directory; assuming a packaged source tree with bundled submodules.)
+    else
+        $(error YOU HAVE TO USE GIT TO DOWNLOAD THIS REPOSITORY. ABORTING.)
+    endif
 endif
 
 # Help

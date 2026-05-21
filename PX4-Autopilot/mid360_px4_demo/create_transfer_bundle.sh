@@ -36,5 +36,5 @@ echo "Created transfer bundle:"
 echo "$OUT"
 echo
 echo "Copy it to the new PC, then extract it inside the new PX4-Autopilot folder:"
-echo "  cd ~/Desktop/PX4-Autopilot"
+echo "  cd /path/to/PX4-Autopilot"
 echo "  tar -xzf /path/to/$(basename "$OUT")"

@@ -27,30 +27,56 @@ if(NOT UCLIENT_BUILD_MICROCDR)
 endif()
 
 if(NOT microcdr_FOUND)
-    ExternalProject_Add(microcdr
-        GIT_REPOSITORY
-            https://github.com/eProsima/Micro-CDR.git
-        GIT_TAG
-            ${_microcdr_tag}
-        PREFIX
-            ${PROJECT_BINARY_DIR}/microcdr
-        INSTALL_DIR
-            ${PROJECT_BINARY_DIR}/temp_install
-        CMAKE_CACHE_ARGS
-            -DCMAKE_CXX_COMPILER:FILEPATH=${CMAKE_CXX_COMPILER}
-            -DCMAKE_C_COMPILER:FILEPATH=${CMAKE_C_COMPILER}
-        CMAKE_ARGS
-            -DBUILD_SHARED_LIBS=${BUILD_SHARED_LIBS}
-            -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
-            -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
-            -DCMAKE_SYSROOT:PATH=${CMAKE_SYSROOT}
-            -DCMAKE_C_FLAGS:STRING=${CMAKE_C_FLAGS}
-            -DCMAKE_CXX_FLAGS:STRING=${CMAKE_CXX_FLAGS}
-            -DCMAKE_EXE_LINKER_FLAGS:STRING=${CMAKE_EXE_LINKER_FLAGS}
-            -DCMAKE_BUILD_TYPE:STRING=${CMAKE_BUILD_TYPE}
-            -DCONFIG_BIG_ENDIANNESS=${UCLIENT_BIG_ENDIANNESS}
-            -DUCDR_PIC=${UCLIENT_PIC}
-        )
+    set(_microcdr_local_source ${PROJECT_SOURCE_DIR}/thirdparty/Micro-CDR)
+    if(EXISTS ${_microcdr_local_source}/CMakeLists.txt)
+        ExternalProject_Add(microcdr
+            SOURCE_DIR
+                ${_microcdr_local_source}
+            PREFIX
+                ${PROJECT_BINARY_DIR}/microcdr
+            INSTALL_DIR
+                ${PROJECT_BINARY_DIR}/temp_install
+            CMAKE_CACHE_ARGS
+                -DCMAKE_CXX_COMPILER:FILEPATH=${CMAKE_CXX_COMPILER}
+                -DCMAKE_C_COMPILER:FILEPATH=${CMAKE_C_COMPILER}
+            CMAKE_ARGS
+                -DBUILD_SHARED_LIBS=${BUILD_SHARED_LIBS}
+                -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
+                -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
+                -DCMAKE_SYSROOT:PATH=${CMAKE_SYSROOT}
+                -DCMAKE_C_FLAGS:STRING=${CMAKE_C_FLAGS}
+                -DCMAKE_CXX_FLAGS:STRING=${CMAKE_CXX_FLAGS}
+                -DCMAKE_EXE_LINKER_FLAGS:STRING=${CMAKE_EXE_LINKER_FLAGS}
+                -DCMAKE_BUILD_TYPE:STRING=${CMAKE_BUILD_TYPE}
+                -DCONFIG_BIG_ENDIANNESS=${UCLIENT_BIG_ENDIANNESS}
+                -DUCDR_PIC=${UCLIENT_PIC}
+            )
+    else()
+        ExternalProject_Add(microcdr
+            GIT_REPOSITORY
+                https://github.com/eProsima/Micro-CDR.git
+            GIT_TAG
+                ${_microcdr_tag}
+            PREFIX
+                ${PROJECT_BINARY_DIR}/microcdr
+            INSTALL_DIR
+                ${PROJECT_BINARY_DIR}/temp_install
+            CMAKE_CACHE_ARGS
+                -DCMAKE_CXX_COMPILER:FILEPATH=${CMAKE_CXX_COMPILER}
+                -DCMAKE_C_COMPILER:FILEPATH=${CMAKE_C_COMPILER}
+            CMAKE_ARGS
+                -DBUILD_SHARED_LIBS=${BUILD_SHARED_LIBS}
+                -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
+                -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}
+                -DCMAKE_SYSROOT:PATH=${CMAKE_SYSROOT}
+                -DCMAKE_C_FLAGS:STRING=${CMAKE_C_FLAGS}
+                -DCMAKE_CXX_FLAGS:STRING=${CMAKE_CXX_FLAGS}
+                -DCMAKE_EXE_LINKER_FLAGS:STRING=${CMAKE_EXE_LINKER_FLAGS}
+                -DCMAKE_BUILD_TYPE:STRING=${CMAKE_BUILD_TYPE}
+                -DCONFIG_BIG_ENDIANNESS=${UCLIENT_BIG_ENDIANNESS}
+                -DUCDR_PIC=${UCLIENT_PIC}
+            )
+    endif()
     list(APPEND _deps microcdr)
 endif()
 
